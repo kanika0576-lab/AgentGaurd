@@ -20,7 +20,6 @@ const Badge = ({ k }) => {
 
 const time = t => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-// ---------- Sidebar Nav Item ----------
 const NavItem = ({ k, label, active, onClick }) => (
   <button
     onClick={onClick}
@@ -35,7 +34,6 @@ const NavItem = ({ k, label, active, onClick }) => (
   </button>
 );
 
-// ---------- Stat Card ----------
 const StatCard = ({ value, label, color, icon }) => (
   <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
     <div className="flex justify-between items-start mb-3">
@@ -51,7 +49,6 @@ const StatCard = ({ value, label, color, icon }) => (
 export default function App() {
   const [s, setS] = useState(null);
   const [tab, setTab] = useState('dashboard');
-  const [sidebarOpen, setSidebarOpen] = useState(true);
   const refresh = async () => setS(await api('/api/state'));
   useEffect(() => {
     refresh();
@@ -75,7 +72,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 selection:bg-cyan-500/30">
-      {/* Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
         <div className="flex items-center justify-between px-6 py-3">
           <div className="flex items-center gap-3">
@@ -107,8 +103,7 @@ export default function App() {
       </header>
 
       <div className="flex h-[calc(100vh-80px)]">
-        {/* Sidebar */}
-        <aside className={`hidden lg:flex w-72 flex-col border-r border-slate-800 bg-slate-900/80 backdrop-blur-md`}>
+        <aside className="hidden lg:flex w-72 flex-col border-r border-slate-800 bg-slate-900/80 backdrop-blur-md">
           <div className="p-6 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-cyan-600 flex items-center justify-center text-white font-bold">A</div>
@@ -130,7 +125,6 @@ export default function App() {
           </div>
         </aside>
 
-        {/* Main Content */}
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">
           {tab === 'dashboard' && <Dashboard s={s} refresh={refresh} go={setTab} stop={stop} />}
           {tab === 'chat' && <Chat s={s} refresh={refresh} />}
@@ -144,14 +138,12 @@ export default function App() {
   );
 }
 
-// ---------- Dashboard ----------
 function Dashboard({ s, refresh, go, stop }) {
   const count = k => (s.logs || []).filter(l => l.decision === k).length;
   const lastBlock = (s.logs || []).find(l => l.decision === 'blocked' && l.tool !== 'agent');
 
   return (
     <div className="space-y-6">
-      {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white">Dashboard</h1>
@@ -167,7 +159,6 @@ function Dashboard({ s, refresh, go, stop }) {
         </div>
       </div>
 
-      {/* Threat Banner */}
       {lastBlock && (
         <div className="border border-rose-500/30 bg-rose-900/20 rounded-2xl p-5 flex items-center gap-4">
           <div className="w-10 h-10 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center">⚠️</div>
@@ -181,7 +172,6 @@ function Dashboard({ s, refresh, go, stop }) {
         </div>
       )}
 
-      {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard value={count('allowed')} label="Actions Allowed" color="emerald" icon="✅" />
         <StatCard value={count('asked')} label="Pending Review" color="amber" icon="🕒" />
@@ -189,7 +179,6 @@ function Dashboard({ s, refresh, go, stop }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Drive Section */}
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
@@ -218,7 +207,6 @@ function Dashboard({ s, refresh, go, stop }) {
           </div>
         </div>
 
-        {/* Recent Activity */}
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
           <div className="mb-4">
             <h2 className="font-bold text-white">Recent Activity</h2>
@@ -250,7 +238,6 @@ function Dashboard({ s, refresh, go, stop }) {
   );
 }
 
-// ---------- Chat ----------
 function Chat({ s, refresh }) {
   const [text, setText] = useState('');
   const [err, setErr] = useState('');
@@ -283,7 +270,6 @@ function Chat({ s, refresh }) {
 
   return (
     <div className="flex flex-col h-full">
-      {/* Empty State */}
       {!(s.chat || []).length && (
         <div className="flex-1 flex flex-col items-center justify-center text-center p-8">
           <div className="w-16 h-16 rounded-2xl bg-cyan-900/20 text-cyan-400 flex items-center justify-center mb-4 text-2xl">🤖</div>
@@ -295,7 +281,6 @@ function Chat({ s, refresh }) {
         </div>
       )}
 
-      {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {(s.chat || []).map(m => (
           <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
@@ -322,7 +307,6 @@ function Chat({ s, refresh }) {
         <div ref={end} className="h-8" />
       </div>
 
-      {/* Input */}
       <div className="border-t border-slate-800 p-4 bg-slate-950/80 backdrop-blur">
         <div className="max-w-xl mx-auto flex gap-3">
           <input
@@ -342,7 +326,6 @@ function Chat({ s, refresh }) {
   );
 }
 
-// ---------- Settings ----------
 function Settings({ s, refresh }) {
   const set = (tool, value) => api('/api/rules', 'PUT', { tool, value }).then(refresh);
   const color = { allow: 'bg-emerald-500 text-slate-950', ask: 'bg-amber-500 text-slate-950', block: 'bg-rose-500 text-white' };
@@ -389,7 +372,6 @@ function Settings({ s, refresh }) {
   );
 }
 
-// ---------- Activity Log ----------
 function Log({ logs }) {
   return (
     <div className="max-w-5xl mx-auto">
@@ -444,7 +426,6 @@ function Log({ logs }) {
   );
 }
 
-// ---------- Approval Modal ----------
 function ApprovalModal({ p, refresh }) {
   const blocked = p.decision === 'block';
   const Row = ({ k, v }) => v ? (

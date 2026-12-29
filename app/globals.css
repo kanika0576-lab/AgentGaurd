@@ -1,8 +1,19 @@
+/* app/globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { background: #0b1220; color: #e2e8f0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-/* Custom scrollbar */
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-200 antialiased;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -16,10 +27,4 @@ body { background: #0b1220; color: #e2e8f0; font-family: ui-sans-serif, system-u
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
-}
-
-/* Focus states */
-*:focus-visible {
-  outline: 2px solid #22d3ee;
-  outline-offset: 2px;
 }
