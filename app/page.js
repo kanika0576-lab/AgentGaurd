@@ -126,7 +126,7 @@ export default function App() {
         </aside>
 
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">
-          {tab === 'dashboard' && <Dashboard s={s} refresh={refresh} go={setTab} stop={stop} />}
+         {tab === 'dashboard' && <Dashboard s={s} refresh={refresh} go={setTab} stop={stop} resetDemo={resetDemo} />}
           {tab === 'chat' && <Chat s={s} refresh={refresh} />}
           {tab === 'settings' && <Settings s={s} refresh={refresh} />}
           {tab === 'log' && <Log logs={s.logs || []} />}
@@ -138,7 +138,7 @@ export default function App() {
   );
 }
 
-function Dashboard({ s, refresh, go, stop }) {
+function Dashboard({ s, refresh, go, stop, resetDemo }) {
   const count = k => (s.logs || []).filter(l => l.decision === k).length;
   const lastBlock = (s.logs || []).find(l => l.decision === 'blocked' && l.tool !== 'agent');
 
